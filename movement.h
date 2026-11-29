@@ -4,7 +4,7 @@
 #include <SFML/Graphics.hpp>
 using namespace sf;
 
-void player_movement(char lvl[][18], float& player_x, float& player_y, float speed, const int cell_size, int Pheight, int Pwidth,const int width, const int height, Sprite& PlayerSprite, float scale,int duck_height)
+void player_movement(char lvl[][100], float& player_x, float& player_y, float speed, const int cell_size, int Pheight, int Pwidth,const int width, const int height, Sprite& PlayerSprite, float scale,int duck_height)
 {   float offset_x = player_x;
     // Move at half speed while crouching
     float current_speed = (Pheight == duck_height) ? speed * 0.5f : speed;
@@ -72,7 +72,7 @@ void player_jump(float& velocityY, bool& onGround, float jump_strength)
     }
 }
 // duck
-void player_duck(char lvl[][18], float& player_y, int& Pheight, int normal_height, int duck_height, int Pwidth, const int cell_size, bool onGround, Sprite& PlayerSprite, Texture& normalTex, Texture& duckTex)
+void player_duck(char lvl[][100], float& player_y, int& Pheight, int normal_height, int duck_height, int Pwidth, const int cell_size, bool onGround, Sprite& PlayerSprite, Texture& normalTex, Texture& duckTex)
 {  bool wantsToDuck = (Keyboard::isKeyPressed(Keyboard::Down) || Keyboard::isKeyPressed(Keyboard::S)) && onGround;
 
     if (wantsToDuck)
@@ -107,7 +107,7 @@ void player_duck(char lvl[][18], float& player_y, int& Pheight, int normal_heigh
 }
 
 // climb
-void climb_up(char lvl[][18], float player_x, float& player_y, float climb_speed, const int cell_size, int Pwidth)
+void climb_up(char lvl[][100], float player_x, float& player_y, float climb_speed, const int cell_size, int Pwidth)
 {   int mid_col = (int)(player_x + Pwidth / 2) / cell_size;
     float next_y = player_y - climb_speed;
     int next_top_row = (int)next_y / cell_size;
@@ -118,7 +118,7 @@ void climb_up(char lvl[][18], float player_x, float& player_y, float climb_speed
     }
 }
 
-void climb_down(char lvl[][18], float player_x, float& player_y, float climb_speed, const int cell_size, int Pheight, int Pwidth, const int height, bool& isLadder)
+void climb_down(char lvl[][100], float player_x, float& player_y, float climb_speed, const int cell_size, int Pheight, int Pwidth, const int height, bool& isLadder)
 {
     int mid_col = (int)(player_x + Pwidth / 2) / cell_size;
     float next_y = player_y + climb_speed;
@@ -135,7 +135,7 @@ void climb_down(char lvl[][18], float player_x, float& player_y, float climb_spe
 }
 
 // UP ROUTER: If on ladder ; climb_up(), else ; player_jump()
-void handle_up(char lvl[][18], float player_x, float& player_y, float& velocityY, bool& onGround, bool& isLadder, float jump_strength, float climb_speed, const int cell_size, int Pheight, int Pwidth)
+void handle_up(char lvl[][100], float player_x, float& player_y, float& velocityY, bool& onGround, bool& isLadder, float jump_strength, float climb_speed, const int cell_size, int Pheight, int Pwidth)
 {
     int mid_col = (int)(player_x + Pwidth / 2) / cell_size;
     int top_row = (int)player_y / cell_size;
@@ -165,7 +165,7 @@ void handle_up(char lvl[][18], float player_x, float& player_y, float& velocityY
 }
 
 // DOWN ROUTER: If on ladder ; climb_down(), else ; duck()
-void handle_down(char lvl[][18], float player_x, float& player_y, float& velocityY, int& Pheight, int normal_height, int duck_height, int Pwidth, const int cell_size, const int height, bool& onGround, bool& isLadder, float climb_speed, Sprite& PlayerSprite, Texture& normalTex, Texture& duckTex)
+void handle_down(char lvl[][100], float player_x, float& player_y, float& velocityY, int& Pheight, int normal_height, int duck_height, int Pwidth, const int cell_size, const int height, bool& onGround, bool& isLadder, float climb_speed, Sprite& PlayerSprite, Texture& normalTex, Texture& duckTex)
 {
     int mid_col = (int)(player_x + Pwidth / 2) / cell_size;
     int top_row = (int)player_y / cell_size;
@@ -184,7 +184,8 @@ void handle_down(char lvl[][18], float player_x, float& player_y, float& velocit
     if (isLadder)
     {
         if (!touchingLadder) { isLadder = false; return; }
-        if (downPressed) climb_down(lvl, player_x, player_y, climb_speed, cell_size, Pheight, Pwidth, height, isLadder);
+        if (downPressed) 
+        climb_down(lvl, player_x, player_y, climb_speed, cell_size, Pheight, Pwidth, height, isLadder);
     }
     else
     {
