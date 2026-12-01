@@ -150,7 +150,7 @@ void wait_seconds(RenderWindow& window, float secs)
 
 int main()
 {
-    RenderWindow window(VideoMode(screen_x, screen_y), "VICE: Project Doom", Style::Resize);
+    RenderWindow window(VideoMode(screen_x, screen_y), "VICE: Project Doom", Style::Close);
     window.setVerticalSyncEnabled(true);
     window.setFramerateLimit(60);
 
