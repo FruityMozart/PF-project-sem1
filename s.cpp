@@ -1,12 +1,18 @@
 #include <iostream>
 #include <cmath>
+#include <cstdlib>
+#include <ctime>
 #include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>
 #include <SFML/Window.hpp>
 #include "movement.h"
 #include "level1.h"
+<<<<<<< HEAD
 #include "animation.h"
 #include "weapon.h"
+=======
+#include "powerups.h"
+>>>>>>> 8e9af9d2941405b75e0c42b0d543c4469771e20f
 
 using namespace sf;
 using namespace std;
@@ -165,9 +171,16 @@ void update_fragile_blocks(char** lvl, float** fragileTimers, float player_x, fl
 
 
 int main()
+<<<<<<< HEAD
 { RenderWindow window(VideoMode(screen_x, screen_y), "VICE: Project Doom", Style::Resize);
   window.setVerticalSyncEnabled(true);
   window.setFramerateLimit(60);
+=======
+{
+    RenderWindow window(VideoMode(screen_x, screen_y), "VICE: Project Doom", Style::Close);
+    window.setVerticalSyncEnabled(true);
+    window.setFramerateLimit(60);
+>>>>>>> 8e9af9d2941405b75e0c42b0d543c4469771e20f
 
   const int cell_size = 64;
   const int height = 14;
@@ -279,6 +292,7 @@ int main()
     float bulletX[10], bulletY[10], bulletDir[10];
     bool bulletActive[10];
 
+<<<<<<< HEAD
    const int maxGrenades = 3;
    float gX[3], gY[3], gVX[3], gVY[3];
    int gFuse[3], gState[3];
@@ -333,8 +347,46 @@ int main()
    window.draw(levelText);
    window.display();
    wait_seconds(window, 3.0f);
+=======
+// health bar code
+int health = 100;
+int max_health = 100;
 
-    Event ev;
+Texture bar_back_texture;
+bar_back_texture.loadFromFile("Data/bar_back.png");
+Sprite bar_back_sprite;
+bar_back_sprite.setTexture(bar_back_texture);
+bar_back_sprite.setPosition(20, 20);
+
+Texture bar_fill_texture;
+bar_fill_texture.loadFromFile("Data/bar_fill.png");
+Sprite bar_fill_sprite;
+bar_fill_sprite.setTexture(bar_fill_texture);
+bar_fill_sprite.setPosition(20, 20);
+
+int full_bar_width = bar_back_texture.getSize().x;
+int full_bar_height = bar_back_texture.getSize().y;
+
+// Power-ups testing
+Clock health_spawn_timer;
+bool health_pickup_active = false;
+    // code for random position
+    srand(time(0));
+    float health_x = 0;
+    float health_y = 0;
+
+    // health_spawn sprite
+    Texture health_pickup_texture;
+    if (!health_pickup_texture.loadFromFile("Data/health_spawn.png")) 
+    { cout << "LOAD FAILED" << endl; }
+    Sprite health_pickup_sprite;
+    health_pickup_sprite.setTexture(health_pickup_texture);
+    
+
+
+Event ev;
+>>>>>>> 8e9af9d2941405b75e0c42b0d543c4469771e20f
+
 
     // Main loop
     while (window.isOpen())
@@ -379,12 +431,54 @@ if (currentScreen < 0)
             isLadder = false;
             }
 
+
         window.clear();
         display_level(window, lvl, bgSprite,blockSprite, bridgeSprite, crackSprite,crackedSprite, hazardSprite, ladderSprite,trussSprite, wallSprite,truSprite, trusSprite,height, screen_cols, cell_size, currentScreen, fragileTimers);
         PlayerSprite.setPosition(player_x - currentScreen * screen_width,player_y);
         window.draw(PlayerSprite);
+<<<<<<< HEAD
         draw_weapons(window, currentScreen * screen_width, facingLeft, player_x, player_y, PlayerWidth, PlayerHeight, whipTimer, bulletX, bulletY, bulletActive, maxBullets, gX, gY, gFuse, gState, maxGrenades);
         draw_weapon_hud(window, font, currentWeapon, bulletsLeft, grenadesLeft);
+=======
+
+        // Health pickup logic
+        update_health_pickup(health_spawn_timer, health_pickup_active, health_x, health_y, health_pickup_sprite, cell_size, width);
+    if(health_pickup_active && player_x < health_x+64 && player_x + PlayerWidth > health_x &&player_y < health_y + 64 &&player_y + PlayerHeight > health_y)
+        {
+               health+=100;
+               health_pickup_active = false;
+        }
+             // Update health bar
+        if (health > max_health) {
+            health = max_health;
+        }
+        if (health < 0)
+        {
+            health = 0;
+        }
+        if(Keyboard::isKeyPressed(Keyboard::H))
+        {
+            health -= 1;
+        }
+    
+    // Cut health bar_fill sprite
+    int new_bar_width = (health * full_bar_width) / max_health;
+    bar_fill_sprite.setTextureRect(IntRect(0, 0, new_bar_width, full_bar_height));
+
+    // powerups
+    
+    
+        // Draw health bar
+        window.draw(bar_back_sprite);
+        window.draw(bar_fill_sprite);
+
+        if(health_pickup_active)
+        {
+            window.draw(health_pickup_sprite);
+        }
+
+
+>>>>>>> 8e9af9d2941405b75e0c42b0d543c4469771e20f
         window.display();
     }
 
