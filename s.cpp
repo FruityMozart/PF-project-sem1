@@ -33,14 +33,14 @@ void display_level(RenderWindow& window, char** lvl,Sprite& bgSprite,Sprite& blo
               window.draw(bridgeSprite);
               }
           else if (t == 'C')
-            { float shakeX = (fragileTimers[i][j] > 0.0f) ? (rand() % 7 - 3) : 0;
-              float shakeY = (fragileTimers[i][j] > 0.0f) ? (rand() % 5 - 2) : 0;
+            { float shakeX = (fragileTimers[i][j] > 0.0f) ? ((int)(fragileTimers[i][j] * 60) % 7 - 3) : 0;
+float shakeY = (fragileTimers[i][j] > 0.0f) ? ((int)(fragileTimers[i][j] * 60) % 5 - 2) : 0;
               crackSprite.setPosition(px + shakeX, py + shakeY);
               window.draw(crackSprite);
               }
           else if (t == 'J')
-            { float shakeX = (fragileTimers[i][j] > 0.0f) ? (rand() % 7 - 3) : 0;
-              float shakeY = (fragileTimers[i][j] > 0.0f) ? (rand() % 5 - 2) : 0;
+            { float shakeX = (fragileTimers[i][j] > 0.0f) ? ((int)(fragileTimers[i][j] * 60) % 7 - 3) : 0;
+float shakeY = (fragileTimers[i][j] > 0.0f) ? ((int)(fragileTimers[i][j] * 60) % 5 - 2) : 0;
               crackedSprite.setPosition(px + shakeX, py + shakeY);
               window.draw(crackedSprite);
               }

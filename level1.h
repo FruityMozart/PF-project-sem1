@@ -2,7 +2,6 @@
 #define LEVEL1_H
 #include <iostream>
 #include <fstream>
-#include <string>
 using namespace std;
 
 char** allocate_map(int rows, int cols)
@@ -25,18 +24,21 @@ float** allocate_fragile_timers(int rows, int cols)
     return timers;
 }
 
-void read_stage_file(const string& filename, char** grid, int rows, int cols)
+void read_stage_file(const char filename[], char** grid, int rows, int cols)
 { ifstream file(filename);
    if (!file.is_open())
    { cout << "Error: Cannot open " << filename << endl;
      return;
      }
 
-    string line;
+    char line[512];
     for (int i = 0; i < rows; i++)
-    { if (getline(file, line))
-      { for (int j = 0; j < cols; j++)
-         { if (j < (int)line.length())
+    { if (file.getline(line, 512))
+      { int len = 0;                      
+        while (line[len] != '\0')
+        len++;
+        for (int j = 0; j < cols; j++)
+         { if (j < len)
              grid[i][j] = line[j];
            else
              grid[i][j] = ' ';
