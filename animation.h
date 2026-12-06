@@ -2,6 +2,7 @@
 #define ANIMATION_H
 
 #include <SFML/Graphics.hpp>
+#include "movement.h"
 using namespace sf;
 
 void load_player_animations(Texture walkTex[], Texture& jumpTex, Texture climbTex[], Texture crouchTex[])
@@ -50,27 +51,21 @@ void update_player_animation(Sprite& PlayerSprite, Texture& idleTex, Texture& du
 
     // Pick the picture
     if (isLadder)
-      PlayerSprite.setTexture(climbTex[frame], true);
+      set_player_texture(PlayerSprite, climbTex[frame]);
     else if (!onGround)
-      PlayerSprite.setTexture(jumpTex, true);
+      set_player_texture(PlayerSprite, jumpTex);
     else if (Pheight == duckHeight)
     { if (moving) 
-       PlayerSprite.setTexture(crouchTex[frame], true);
+       set_player_texture(PlayerSprite, crouchTex[frame]);
       else      
-       PlayerSprite.setTexture(duckTex, true);
+       set_player_texture(PlayerSprite, duckTex);
     }
     else
     { if (moving) 
-       PlayerSprite.setTexture(walkTex[frame], true);
+       set_player_texture(PlayerSprite, walkTex[frame]);
       else      
-       PlayerSprite.setTexture(idleTex, true);
+       set_player_texture(PlayerSprite, idleTex);
     }
-
-    // Keep the left-facing flip correct
-    if (PlayerSprite.getScale().x < 0)
-      PlayerSprite.setOrigin(PlayerSprite.getLocalBounds().width, 0);
-    else
-     PlayerSprite.setOrigin(0, 0);
 }
 
 #endif

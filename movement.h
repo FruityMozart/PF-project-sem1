@@ -4,6 +4,16 @@
 #include <SFML/Graphics.hpp>
 using namespace sf;
 
+// map size in tiles
+const int MAP_H = 14;
+const int MAP_W = 252;
+
+// puts a texture on the sprite and shows the whole picture
+void set_player_texture(Sprite& sprite, Texture& tex)
+{ sprite.setTexture(tex);
+  sprite.setTextureRect(IntRect(0, 0, tex.getSize().x, tex.getSize().y));
+}
+
 bool isSolid(char c)
 { return c == 'B' || c == 'P' || c == 'C' || c == 'J' || c == 'H' || c == 'T' || c == '#';
 }
@@ -11,11 +21,10 @@ bool isSolid(char c)
 void player_movement(char lvl[][MAP_W], float& player_x, float& player_y, float speed, const int cell_size, int Pheight, int Pwidth, const int width, const int height, Sprite& PlayerSprite, float scale, int duck_height)
 { float current_speed = (Pheight == duck_height) ? speed * 0.5f : speed;
 
-    // Move Left (Left Arrow or A)
+    // Move Left Left Arrow or A
     if (Keyboard::isKeyPressed(Keyboard::Left) || Keyboard::isKeyPressed(Keyboard::A))
     { float offset_x = player_x - current_speed;
 
-       PlayerSprite.setOrigin(PlayerSprite.getLocalBounds().width, 0);
        PlayerSprite.setScale(-scale, scale);
 
        if (offset_x >= 0)
@@ -30,11 +39,10 @@ void player_movement(char lvl[][MAP_W], float& player_x, float& player_y, float 
         }
     }
 
-    // Move Right (Right Arrow or D)
+    // Move Right Right Arrow or D
     if (Keyboard::isKeyPressed(Keyboard::Right) || Keyboard::isKeyPressed(Keyboard::D))
     { float offset_x = player_x + current_speed;
 
-      PlayerSprite.setOrigin(0, 0);
       PlayerSprite.setScale(scale, scale);
 
       if (offset_x + Pwidth < width * cell_size)
@@ -63,9 +71,7 @@ void player_duck(char lvl[][MAP_W], float& player_y, int& Pheight, int normal_he
     { if (Pheight != duck_height)
         { player_y += (normal_height - duck_height);
           Pheight = duck_height;
-          PlayerSprite.setTexture(duckTex, true);
-          if (PlayerSprite.getScale().x < 0)
-            PlayerSprite.setOrigin(PlayerSprite.getLocalBounds().width, 0);
+          set_player_texture(PlayerSprite, duckTex);
           }
       }
     else if (Pheight == duck_height)
@@ -77,9 +83,7 @@ void player_duck(char lvl[][MAP_W], float& player_y, int& Pheight, int normal_he
       if (top_row >= 0 && !isSolid(lvl[top_row][left_col]) && !isSolid(lvl[top_row][right_col]))
         { player_y = stand_y;
           Pheight = normal_height;
-          PlayerSprite.setTexture(normalTex, true);
-          if (PlayerSprite.getScale().x < 0)
-           PlayerSprite.setOrigin(PlayerSprite.getLocalBounds().width, 0);
+          set_player_texture(PlayerSprite, normalTex);
           }
       }
   }
