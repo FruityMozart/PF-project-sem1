@@ -14,7 +14,7 @@ using namespace std;
 int screen_x = 1152;
 int screen_y = 896;
 
-void display_level(RenderWindow& window, char** lvl,Sprite& bgSprite,Sprite& blockSprite,Sprite& bridgeSprite,Sprite& crackSprite,Sprite& crackedSprite,Sprite& hazardSprite,Sprite& ladderSprite,Sprite& trussSprite,Sprite& wallSprite,Sprite& truSprite, Sprite& trusSprite,const int height,const int screen_cols,const int cell_size,int currentScreen,float** fragileTimers)
+void display_level(RenderWindow& window, char lvl[][MAP_W],Sprite& bgSprite,Sprite& blockSprite,Sprite& bridgeSprite,Sprite& crackSprite,Sprite& crackedSprite,Sprite& hazardSprite,Sprite& ladderSprite,Sprite& trussSprite,Sprite& wallSprite,Sprite& truSprite, Sprite& trusSprite,const int height,const int screen_cols,const int cell_size,int currentScreen,float fragileTimers[][MAP_W])
 {  window.draw(bgSprite);
    int firstCol = currentScreen * screen_cols;
 
@@ -73,7 +73,7 @@ float shakeY = (fragileTimers[i][j] > 0.0f) ? ((int)(fragileTimers[i][j] * 60) %
       }
   }
 
-void player_gravity(char** lvl, float& offset_y, float& velocityY, bool& onGround, const float& gravity, float& terminal_Velocity, float& player_x, float& player_y, const int cell_size, int& Pheight, int& Pwidth, const int height, bool isLadder)
+void player_gravity(char lvl[][MAP_W], float& offset_y, float& velocityY, bool& onGround, const float& gravity, float& terminal_Velocity, float& player_x, float& player_y, const int cell_size, int& Pheight, int& Pwidth, const int height, bool isLadder)
 { if (isLadder) return;
   offset_y = player_y + velocityY;
 
@@ -131,7 +131,7 @@ void wait_seconds(RenderWindow& window, float secs)
       }
   }
   
-void update_fragile_blocks(char** lvl, float** fragileTimers, float player_x, float player_y, int Pwidth, int Pheight, bool onGround, int cell_size, int height, int width, float dt)
+void update_fragile_blocks(char lvl[][MAP_W], float fragileTimers[][MAP_W], float player_x, float player_y, int Pwidth, int Pheight, bool onGround, int cell_size, int height, int width, float dt)
 { if (onGround)
     { int foot_row = (int)(player_y + Pheight + 2) / cell_size;
       int left_col = (int)(player_x + 4) / cell_size;
@@ -176,12 +176,13 @@ int main()
   const int width = screen_cols * total_screens;
   const int screen_width = screen_cols * cell_size;
   int currentScreen = 0;
-
-  char** lvl = new char*[height];
-  for (int i = 0; i < height; i++)
-    lvl[i] = new char[width];
+  
+  char lvl[MAP_H][MAP_W];
+  float fragileTimers[MAP_H][MAP_W];
+  clear_map(lvl, height, width);
+  reset_fragile_timers(fragileTimers, height, width);
   read_stage_file("level1.txt", lvl, height, width);
-  float** fragileTimers = allocate_fragile_timers(height, width);
+  
 
     // Backgrounds
     Texture bgTex, bgTex2;
@@ -390,10 +391,7 @@ if (currentScreen < 0)
 
     lvlMusic.stop();
 
-    for (int i = 0; i < height; i++)
-        delete[] lvl[i];
-    delete[] lvl;
-        free_fragile_timers(fragileTimers, height);
+    
 
     return 0;
 }

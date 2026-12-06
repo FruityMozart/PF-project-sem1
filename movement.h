@@ -8,7 +8,7 @@ bool isSolid(char c)
 { return c == 'B' || c == 'P' || c == 'C' || c == 'J' || c == 'H' || c == 'T' || c == '#';
 }
 
-void player_movement(char** lvl, float& player_x, float& player_y, float speed, const int cell_size, int Pheight, int Pwidth, const int width, const int height, Sprite& PlayerSprite, float scale, int duck_height)
+void player_movement(char lvl[][MAP_W], float& player_x, float& player_y, float speed, const int cell_size, int Pheight, int Pwidth, const int width, const int height, Sprite& PlayerSprite, float scale, int duck_height)
 { float current_speed = (Pheight == duck_height) ? speed * 0.5f : speed;
 
     // Move Left (Left Arrow or A)
@@ -57,7 +57,7 @@ void player_jump(float& velocityY, bool& onGround, float jump_strength)
     }
 }
 
-void player_duck(char** lvl, float& player_y, int& Pheight, int normal_height, int duck_height, float player_x, int Pwidth, const int cell_size, bool onGround, Sprite& PlayerSprite, Texture& normalTex, Texture& duckTex)
+void player_duck(char lvl[][MAP_W], float& player_y, int& Pheight, int normal_height, int duck_height, float player_x, int Pwidth, const int cell_size, bool onGround, Sprite& PlayerSprite, Texture& normalTex, Texture& duckTex)
 { bool wantsToDuck = (Keyboard::isKeyPressed(Keyboard::Down) || Keyboard::isKeyPressed(Keyboard::S)) && onGround;
   if (wantsToDuck)
     { if (Pheight != duck_height)
@@ -84,7 +84,7 @@ void player_duck(char** lvl, float& player_y, int& Pheight, int normal_height, i
       }
   }
 
-void climb_up(char** lvl, float player_x, float& player_y, float climb_speed, const int cell_size, int Pwidth)
+void climb_up(char lvl[][MAP_W], float player_x, float& player_y, float climb_speed, const int cell_size, int Pwidth)
 { int mid_col = (int)(player_x + Pwidth / 2) / cell_size;
   float next_y = player_y - climb_speed;
   int next_top_row = (int)next_y / cell_size;
@@ -94,7 +94,7 @@ void climb_up(char** lvl, float player_x, float& player_y, float climb_speed, co
      }
  }
 
-void climb_down(char** lvl, float player_x, float& player_y, float climb_speed, const int cell_size, int Pheight, int Pwidth, const int height, bool& isLadder)
+void climb_down(char lvl[][MAP_W], float player_x, float& player_y, float climb_speed, const int cell_size, int Pheight, int Pwidth, const int height, bool& isLadder)
 { int mid_col = (int)(player_x + Pwidth / 2) / cell_size;
   float next_y = player_y + climb_speed;
   int next_bottom_row = (int)(next_y + Pheight - 1) / cell_size;
@@ -107,7 +107,7 @@ void climb_down(char** lvl, float player_x, float& player_y, float climb_speed, 
     }
 }
 
-void handle_up(char** lvl, float player_x, float& player_y, float& velocityY, bool& onGround, bool& isLadder, float jump_strength, float climb_speed, const int cell_size, int Pheight, int Pwidth, const int height)
+void handle_up(char lvl[][MAP_W], float player_x, float& player_y, float& velocityY, bool& onGround, bool& isLadder, float jump_strength, float climb_speed, const int cell_size, int Pheight, int Pwidth, const int height)
 { int mid_col = (int)(player_x + Pwidth / 2) / cell_size;
   int top_row = (int)player_y / cell_size;
   int bottom_row = (int)(player_y + Pheight - 1) / cell_size;
@@ -137,7 +137,7 @@ void handle_up(char** lvl, float player_x, float& player_y, float& velocityY, bo
     }
 }
 
-void handle_down(char** lvl, float player_x, float& player_y, float& velocityY, int& Pheight, int normal_height, int duck_height, int Pwidth, const int cell_size, const int height, bool& onGround, bool& isLadder, float climb_speed, Sprite& PlayerSprite, Texture& normalTex, Texture& duckTex)
+void handle_down(char lvl[][MAP_W], float player_x, float& player_y, float& velocityY, int& Pheight, int normal_height, int duck_height, int Pwidth, const int cell_size, const int height, bool& onGround, bool& isLadder, float climb_speed, Sprite& PlayerSprite, Texture& normalTex, Texture& duckTex)
 { int mid_col = (int)(player_x + Pwidth / 2) / cell_size;
   int top_row = (int)player_y / cell_size;
   int bottom_row = (int)(player_y + Pheight - 1) / cell_size;

@@ -83,7 +83,7 @@ void fire_weapon(int currentWeapon, bool facingLeft, float player_x, float playe
 
 
 // Move bullets and grenades every frame
-void update_weapons(char** lvl, int height, int width, int cell_size, float player_x, float bulletX[], float bulletY[], float bulletDir[], bool bulletActive[], int maxBullets, float gX[], float gY[], float gVX[], float gVY[], int gFuse[], int gState[], int maxGrenades)
+void update_weapons(char lvl[][MAP_W], int height, int width, int cell_size, float player_x, float bulletX[], float bulletY[], float bulletDir[], bool bulletActive[], int maxBullets, float gX[], float gY[], float gVX[], float gVY[], int gFuse[], int gState[], int maxGrenades)
 { // Bullets: fly straight, stop on a wall or when far from the player
     for (int i = 0; i < maxBullets; i++)
     { if (!bulletActive[i]) 
