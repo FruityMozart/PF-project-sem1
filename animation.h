@@ -23,10 +23,10 @@ void load_player_animations(Texture walkTex[], Texture& jumpTex, Texture climbTe
    crouchTex[3].loadFromFile("Data/player_crouch4.png");
 }
 
-void update_player_animation(Sprite& PlayerSprite, Texture& idleTex, Texture& duckTex, Texture walkTex[], Texture& jumpTex, Texture climbTex[], Texture crouchTex[] bool onGround, bool isLadder, int Pheight, int duckHeight,int& frame, int& timer)
+void update_player_animation(Sprite& PlayerSprite, Texture& idleTex, Texture& duckTex, Texture walkTex[], Texture& jumpTex, Texture climbTex[], Texture crouchTex[], bool onGround, bool isLadder, int Pheight, int duckHeight,int& frame, int& timer)
 {
     bool moving = Keyboard::isKeyPressed(Keyboard::Left) || Keyboard::isKeyPressed(Keyboard::A) || Keyboard::isKeyPressed(Keyboard::Right) || Keyboard::isKeyPressed(Keyboard::D);
-    bool climbing = Keyboard::isKeyPressed(Keyboard::Up) || Keyboard::isKeyPressed(Keyboard::W) | Keyboard::isKeyPressed(Keyboard::Down) || Keyboard::isKeyPressed(Keyboard::S);
+    bool climbing = Keyboard::isKeyPressed(Keyboard::Up) || Keyboard::isKeyPressed(Keyboard::W) || Keyboard::isKeyPressed(Keyboard::Down) || Keyboard::isKeyPressed(Keyboard::S);
 
     bool animate = false;
     if (isLadder)
